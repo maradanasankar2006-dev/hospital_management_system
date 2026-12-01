@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: sankar-hospital-management
+    runtime: python
+    region: singapore
+    plan: starter
+    buildCommand: python -m pip install -r requirements.txt
+    startCommand: gunicorn --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120 app:app
+    healthCheckPath: /healthz
+    disk:
+      name: hms-sqlite-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.14.10"
+      - key: HMS_DATABASE
+        value: /var/data/hms.sqlite3
+      - key: HMS_DEMO_MODE
+        value: "false"
+      - key: HMS_COOKIE_SECURE
+        value: "1"
+      - key: FLASK_DEBUG
+        value: "0"
+      - key: HMS_SECRET_KEY
+        generateValue: true
+      - key: HMS_INITIAL_ADMIN_EMAIL
+        sync: false
+      - key: HMS_INITIAL_ADMIN_PASSWORD
+        sync: false
+      - key: HMS_INITIAL_ADMIN_NAME
+        value: Hospital Administrator

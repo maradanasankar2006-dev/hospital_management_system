@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Log in{% endblock %}
+{% block content %}
+<section class="auth-wrap"><div class="auth-card"><div class="text-center mb-4"><div class="feature-icon mx-auto"><i class="bi bi-person-lock"></i></div><h1 class="h3 mt-3">Welcome back</h1><p class="text-secondary">Log in to your Sankar Hospital account.</p></div>
+<form method="post"><input type="hidden" name="_csrf_token" value="{{ csrf_token() }}"><div class="mb-3"><label class="form-label" for="email">Email address</label><input class="form-control" type="email" name="email" id="email" autocomplete="username" required maxlength="254"></div><div class="mb-3"><label class="form-label" for="password">Password</label><input class="form-control" type="password" name="password" id="password" autocomplete="current-password" required></div><button class="btn btn-primary btn-lg w-100">Log in securely</button></form><p class="text-center mt-4 mb-0 text-secondary">New patient? <a href="{{ url_for('register') }}">Create an account</a></p></div></section>
+{% endblock %}

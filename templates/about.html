@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+{% block content %}
+<section class="page-banner"><div class="container"><span class="eyebrow">ABOUT SANKAR HOSPITAL</span><h1>Care with purpose.</h1><p>We bring people and healthcare teams together around what matters most: your wellbeing.</p></div></section>
+<section class="container py-5"><div class="row g-5 align-items-center"><div class="col-lg-6"><div class="about-art"><i class="bi bi-hospital"></i><span class="about-plus">+</span></div></div><div class="col-lg-6"><span class="eyebrow">OUR COMMITMENT</span><h2>Personal care, supported by a connected team.</h2><p class="text-secondary">Sankar Hospital is a demonstration hospital management platform created to make everyday care journeys easier to navigate. Patients can connect with clinicians, request appointments and review records in one place.</p><div class="row g-3 mt-2"><div class="col-6"><div class="stat-mini"><strong>Patient-first</strong><span>Care at every step</span></div></div><div class="col-6"><div class="stat-mini"><strong>Connected</strong><span>Teams and services</span></div></div></div><a class="btn btn-primary mt-4" href="{{ url_for('departments') }}">Explore departments</a></div></div></section>
+{% endblock %}

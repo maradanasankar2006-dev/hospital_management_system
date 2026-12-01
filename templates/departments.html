@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Departments{% endblock %}
+{% block content %}
+<section class="page-banner"><div class="container"><span class="eyebrow">SPECIALTY CARE</span><h1>Our departments</h1><p>Find a service and connect with a care team.</p></div></section>
+<section class="container py-5"><div class="row g-4">{% for department in departments %}
+<div class="col-md-6 col-lg-4"><article class="feature-card h-100"><div class="feature-icon"><i class="bi bi-heart-pulse"></i></div><h2 class="h4">{{ department.name }}</h2><p class="text-secondary">{{ department.description or 'Specialist care from our hospital team.' }}</p><p class="small text-muted">{{ department.doctor_count }} doctor{{ '' if department.doctor_count == 1 else 's' }}</p><a class="btn btn-outline-primary" href="{{ url_for('doctors', department_id=department.id) }}">View doctors</a></article></div>
+{% else %}<div class="col-12"><div class="empty-state">No departments are currently available.</div></div>{% endfor %}</div></section>
+{% endblock %}

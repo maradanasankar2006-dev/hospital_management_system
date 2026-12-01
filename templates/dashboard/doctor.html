@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Doctor dashboard{% endblock %}
+{% block content %}
+<section class="container py-4"><div class="page-title-row"><div><span class="eyebrow">DOCTOR WORKSPACE</span><h1>Welcome, Dr. {{ session.get('name') }}</h1><p class="text-secondary">Review your schedule and patient visits.</p></div><div class="metric-inline"><strong>{{ total }}</strong><span>assigned appointments</span></div></div>
+<div class="panel"><div class="panel-heading"><h2 class="h5 mb-0">Assigned appointments</h2></div>{% if appointments %}<div class="table-responsive"><table class="table align-middle"><thead><tr><th>Patient</th><th>Date & time</th><th>Department</th><th>Reason</th><th>Status</th><th></th></tr></thead><tbody>{% for appt in appointments %}<tr><td>{{ appt.patient_name }}</td><td>{{ appt.appointment_date }}<div class="small text-muted">{{ appt.appointment_time }}</div></td><td>{{ appt.department }}</td><td>{{ appt.reason or '—' }}</td><td><span class="status status-{{ appt.status|lower }}">{{ appt.status }}</span></td><td><a class="btn btn-sm btn-outline-primary" href="{{ url_for('doctor_appointment', appointment_id=appt.id) }}">Review</a></td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty-state">No appointments assigned yet.</div>{% endif %}</div></section>
+{% endblock %}

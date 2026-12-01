@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Appointment history{% endblock %}
+{% block content %}
+<section class="container py-4"><div class="page-title-row"><div><span class="eyebrow">PATIENT PORTAL</span><h1>Appointment history</h1><p class="text-secondary">Track upcoming and past appointments.</p></div><a class="btn btn-primary" href="{{ url_for('book_appointment') }}">Book appointment</a></div><div class="panel">
+{% if appointments %}<div class="table-responsive"><table class="table align-middle"><thead><tr><th>Date & time</th><th>Doctor</th><th>Department</th><th>Visit reason</th><th>Status</th></tr></thead><tbody>{% for appt in appointments %}<tr><td>{{ appt.appointment_date }}<div class="small text-muted">{{ appt.appointment_time }}</div></td><td>Dr. {{ appt.doctor_name }}</td><td>{{ appt.department }}</td><td>{{ appt.reason or '—' }}</td><td><span class="status status-{{ appt.status|lower }}">{{ appt.status }}</span></td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty-state">Your appointment history is empty.</div>{% endif %}</div></section>
+{% endblock %}

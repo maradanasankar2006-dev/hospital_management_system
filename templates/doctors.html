@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Doctors{% endblock %}
+{% block content %}
+<section class="page-banner"><div class="container"><span class="eyebrow">OUR MEDICAL TEAM</span><h1>Find your doctor</h1><p>Browse specialists and choose the care that is right for you.</p></div></section>
+<section class="container py-5">
+<form class="filter-bar mb-4" method="get"><label for="department_id" class="fw-semibold">Department</label><select class="form-select" name="department_id" id="department_id"><option value="">All departments</option>{% for dep in departments %}<option value="{{ dep.id }}" {% if selected_department == dep.id %}selected{% endif %}>{{ dep.name }}</option>{% endfor %}</select><button class="btn btn-primary">Filter doctors</button></form>
+<div class="row g-4">{% for doctor in doctors %}<div class="col-md-6 col-lg-4"><article class="doctor-profile h-100"><div class="avatar avatar-lg"><i class="bi bi-person"></i></div><span class="badge rounded-pill text-bg-light text-primary">{{ doctor.department }}</span><h2 class="h5 mt-3">Dr. {{ doctor.name }}</h2><p class="text-secondary">{{ doctor.specialty }}</p><div class="small text-muted mb-3">Consultation fee: ${{ '%.2f'|format(doctor.consultation_fee) }}</div>{% if session.get('role') == 'patient' %}<a class="btn btn-primary w-100" href="{{ url_for('book_appointment') }}">Book appointment</a>{% elif not session.get('user_id') %}<a class="btn btn-outline-primary w-100" href="{{ url_for('login') }}">Log in to book</a>{% endif %}</article></div>{% else %}<div class="col-12"><div class="empty-state">No doctors found for this department.</div></div>{% endfor %}</div></section>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Welcome{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="container py-5">
+    <div class="row align-items-center min-vh-50 g-5">
+      <div class="col-lg-7">
+        <span class="eyebrow"><i class="bi bi-stars me-2"></i>CARE THAT PUTS YOU FIRST</span>
+        <h1 class="display-3 fw-bold mt-3">Better health starts <span class="text-teal">with better care.</span></h1>
+        <p class="lead text-secondary mt-3 mb-4">Expert doctors, thoughtful treatment and simple online access to the care you need.</p>
+        {% if session.get('user_id') %}
+          {% if session.get('role') == 'patient' %}
+            <a class="btn btn-primary btn-lg me-2" href="{{ url_for('book_appointment') }}">Book appointment <i class="bi bi-arrow-right ms-1"></i></a>
+          {% else %}
+            <a class="btn btn-primary btn-lg me-2" href="{{ url_for('dashboard') }}">Go to dashboard <i class="bi bi-arrow-right ms-1"></i></a>
+          {% endif %}
+        {% else %}
+          <a class="btn btn-primary btn-lg me-2" href="{{ url_for('register') }}">Get started <i class="bi bi-arrow-right ms-1"></i></a>
+        {% endif %}
+        <a class="btn btn-outline-primary btn-lg" href="{{ url_for('doctors') }}">Find a doctor</a>
+        <div class="hero-proof mt-4"><i class="bi bi-check-circle-fill"></i> Trusted professionals <i class="bi bi-check-circle-fill ms-3"></i> Patient-first care</div>
+      </div>
+      <div class="col-lg-5">
+        <div class="hero-card">
+          <div class="hero-icon"><i class="bi bi-heart-pulse"></i></div>
+          <div class="small text-uppercase text-primary fw-bold">Your health, connected</div>
+          <h2 class="h3 mt-2">Care made easier</h2>
+          <p class="text-secondary">Book appointments, follow your care and access your records from one secure place.</p>
+          <a href="{{ url_for('departments') }}" class="link-primary fw-semibold text-decoration-none">Explore our services <i class="bi bi-arrow-up-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="container py-5">
+  <div class="section-heading"><span class="eyebrow">WHAT WE OFFER</span><h2>Care for every step</h2><p>Connected hospital services designed around you.</p></div>
+  <div class="row g-4 mt-2">
+    {% for item in departments %}
+    <div class="col-md-6 col-lg-3"><article class="feature-card h-100"><div class="feature-icon"><i class="bi bi-activity"></i></div><h3 class="h5">{{ item.name }}</h3><p class="text-secondary">{{ item.description }}</p><a href="{{ url_for('doctors', department_id=item.id) }}">Meet the team <i class="bi bi-arrow-right"></i></a></article></div>
+    {% else %}
+    <div class="col-12"><p class="text-secondary">Departments will be listed here.</p></div>
+    {% endfor %}
+  </div>
+</section>
+<section class="bg-soft py-5"><div class="container">
+  <div class="d-flex justify-content-between align-items-end mb-4"><div><span class="eyebrow">OUR SPECIALISTS</span><h2 class="mb-0">Meet our doctors</h2></div><a href="{{ url_for('doctors') }}" class="btn btn-outline-primary">View all doctors</a></div>
+  <div class="row g-3">{% for doctor in doctors %}
+    <div class="col-md-4"><div class="doctor-card"><div class="avatar"><i class="bi bi-person"></i></div><div><h3 class="h6 mb-1">Dr. {{ doctor.name }}</h3><p class="mb-0 text-secondary">{{ doctor.specialty }} · {{ doctor.department }}</p></div></div></div>
+  {% else %}<div class="col-12 text-secondary">Our medical team will be listed here.</div>{% endfor %}</div>
+</div></section>
+<section class="container py-5"><div class="cta-panel"><div><span class="eyebrow text-white-50">HERE WHEN YOU NEED US</span><h2 class="mb-2">Ready to take the next step?</h2><p class="mb-0 text-white-50">Find the right specialist and request your appointment today.</p></div><a class="btn btn-light btn-lg text-primary fw-semibold" href="{{ url_for('doctors') }}">Browse doctors</a></div></section>
+{% endblock %}

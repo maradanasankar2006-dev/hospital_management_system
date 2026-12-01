@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Medical records{% endblock %}
+{% block content %}
+<section class="container py-4"><div class="page-title-row"><div><span class="eyebrow">PATIENT PORTAL</span><h1>Medical records</h1><p class="text-secondary">Your diagnoses, prescriptions and treatment notes.</p></div></div><div class="row g-3">{% for record in records %}<div class="col-lg-6"><article class="panel record-item"><div class="d-flex justify-content-between gap-3"><h2 class="h5">{{ record.diagnosis }}</h2><span class="small text-muted">{{ record.created_at }}</span></div><p class="text-secondary mb-2">Dr. {{ record.doctor_name }} · {{ record.department }}</p>{% if record.prescription %}<p><strong>Prescription</strong><br>{{ record.prescription }}</p>{% endif %}{% if record.treatment %}<p class="mb-0"><strong>Treatment notes</strong><br>{{ record.treatment }}</p>{% endif %}</article></div>{% else %}<div class="col-12"><div class="empty-state">Your care team has not added any medical records yet.</div></div>{% endfor %}</div></section>
+{% endblock %}
